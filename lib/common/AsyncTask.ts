@@ -30,7 +30,13 @@ export class AsyncTask {
 
   executeAsync(jobId?: string): Promise<unknown> {
     this.isExecuting = true
-    return this.handler(this.id, jobId)
+    let execution: Promise<unknown>
+    try {
+      execution = this.handler(this.id, jobId)
+    } catch (err) {
+      execution = Promise.reject(err)
+    }
+    return execution
       .catch((err: Error) => {
         const errorHandleResult = this.errorHandler(err)
         if (isPromise(errorHandleResult)) {
