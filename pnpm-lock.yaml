@@ -10,7 +10,7 @@ importers:
     dependencies:
       croner:
         specifier: ^11.0.0
-        version: 11.1.0
+        version: 11.2.0
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -1184,8 +1184,8 @@ packages:
   create-hmac@1.1.7:
     resolution: {integrity: sha512-MJG9liiZ+ogc4TzUwuvbER1JRdgvUFSB5+VR/g5h82fGaIRWMWddtKBHi7/sVhfjQZ6SehlyhvQYrcYkaUIpLg==}
 
-  croner@11.1.0:
-    resolution: {integrity: sha512-M22AqGQpnUb35pzV2lu0VNH4M0DzUrcqzkI71K8u6OtbVmkIWH4Jkb+2jwqi1kAooaNezm5AbErJizspj6k4qw==}
+  croner@11.2.0:
+    resolution: {integrity: sha512-+Aq6/3KuXdJLKVS7sjykUMyqgfIOogCJwcaqhB/6QU/toTrOnEWNhr5EPblhms5Wx+rlOr63N9m7al6lQR0NrQ==}
     engines: {node: '>=18.0'}
 
   cross-spawn@7.1.2:
@@ -4132,7 +4132,7 @@ snapshots:
       safe-buffer: 5.2.1
       sha.js: 2.4.12
 
-  croner@11.1.0: {}
+  croner@11.2.0: {}
 
   cross-spawn@7.1.2:
     dependencies:
