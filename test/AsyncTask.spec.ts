@@ -14,6 +14,37 @@ describe('ToadScheduler', () => {
   })
 
   describe('AsyncTask', () => {
+    it('handles synchronous errors and allows the next execution', async () => {
+      const failure = new Error('kaboom')
+      const errors: Error[] = []
+      let attempts = 0
+      const task = new AsyncTask(
+        'async task',
+        () => {
+          attempts++
+          if (attempts === 1) {
+            throw failure
+          }
+          return Promise.resolve()
+        },
+        (err) => {
+          errors.push(err)
+        },
+      )
+      const job = new SimpleIntervalJob({ seconds: 1 }, task)
+
+      const firstExecution = job.executeAsync()
+      expect(attempts).toBe(1)
+      await firstExecution
+      expect(errors).toEqual([failure])
+      expect(task.isExecuting).toBe(false)
+
+      await job.executeAsync()
+      expect(attempts).toBe(2)
+      expect(errors).toEqual([failure])
+      expect(task.isExecuting).toBe(false)
+    })
+
     it('correctly handles async errors', (done) => {
       expectAssertions(1)
       let error: string
